@@ -76,6 +76,9 @@ const SrtMachine: () => Machine = () =>({
 
   [TRANSITION_NAMES.TIME_LINE](params: TransitionParams): TransitionResult {
     const { tokens, pos, current } = params;
+    if (tokens.length <= pos) {
+      return { next: TRANSITION_NAMES.FINISH, params };
+    }
     const timeLine = tokens[pos];
     const [from, to] = timeLine.split('-->');
     current.from = timestampToMillisecond(from);
